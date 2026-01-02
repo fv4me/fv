@@ -1,0 +1,54 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String     @id @default(cuid())
+  tag       String     @unique // abhijit, j, aadi, someone
+  password  String
+  isAdmin   Boolean    @default(false)
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+
+  documents Document[]
+
+  @@map("users")
+}
+
+model Document {
+  id            String     @id @default(cuid())
+  filename      String
+  originalName  String
+  owner         User       @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  ownerId       String
+  documentType  String     // aadhar, pan, passport, license, etc
+  mimeType      String
+  size          Int
+  minioKey      String     @unique // Path in MinIO
+  uploadedAt    DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+  
+  @@index([ownerId])
+  @@index([documentType])
+  @@map("documents")
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  action    String   // UPLOAD, VIEW, DOWNLOAD, DELETE
+  userId    String
+  docId     String?
+  timestamp DateTime @default(now())
+  ipAddress String?
+  details   String?
+
+  @@map("audit_logs")
+}

@@ -1,0 +1,30 @@
+{
+  "name": "family-vault-cli",
+  "version": "1.0.0",
+  "description": "Family document management system CLI",
+  "main": "dist/index.js",
+  "type": "module",
+  "scripts": {
+    "dev": "node src/index.js",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "cli": "node --loader ts-node/esm src/index.ts"
+  },
+  "bin": {
+    "fv": "dist/index.js"
+  },
+  "dependencies": {
+    "axios": "^1.6.5",
+    "chalk": "^5.3.0",
+    "commander": "^11.1.0",
+    "dotenv": "^16.3.1",
+    "inquirer": "^8.2.5",
+    "ora": "^5.4.1",
+    "table": "^6.8.1"
+  },
+  "devDependencies": {
+    "@types/inquirer": "^8.2.6",
+    "@types/node": "^20.10.6",
+    "typescript": "^5.3.3"
+  }
+}
